@@ -1,0 +1,32 @@
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python caches and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE configuration
+.vscode/
+.idea/
+.project
+.settings/
+.gemini/
+.agents/
+mcp/
+brain/
+walkthrough.md
+implementation_plan.md
+task.md

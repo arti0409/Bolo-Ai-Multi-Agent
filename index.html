@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolo - AI Multi-Agent Indian Language Tutor</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Abstract Glowing Background Orbs -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <div id="app-container">
+        <!-- 0. AUTH SCREEN (LOGIN/SIGNUP) -->
+        <section id="auth-screen" class="screen active">
+            <div class="glass-card onboarding-card">
+                <div class="brand-header">
+                    <div class="logo-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                    <h1 class="gradient-text">Bolo बोल</h1>
+                    <p class="brand-tagline">AI Multi-Agent Regional Language Tutor</p>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-container">
+                    <h2 style="text-align: center; margin-bottom: 20px;">Welcome Back</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username"><i class="fa-regular fa-user"></i> Username</label>
+                            <input type="text" id="login-username" placeholder="Enter username" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                            <input type="password" id="login-password" placeholder="Enter password" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Log In <i class="fa-solid fa-right-to-bracket"></i>
+                        </button>
+                        <p style="text-align: center; margin-top: 16px; font-size: 0.88rem; color: var(--text-muted);">
+                            New to Bolo? <a href="#" id="show-signup-btn" style="color: var(--color-secondary); text-decoration: none; font-weight: 600;">Create an account</a>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-container" style="display: none;">
+                    <h2 style="text-align: center; margin-bottom: 20px;">Create Account</h2>
+                    <form id="signup-form">
+                        <div class="form-group">
+                            <label for="signup-username"><i class="fa-regular fa-user"></i> Choose Username</label>
+                            <input type="text" id="signup-username" placeholder="Choose username" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password"><i class="fa-solid fa-lock"></i> Choose Password</label>
+                            <input type="password" id="signup-password" placeholder="Choose password" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Sign Up <i class="fa-solid fa-user-plus"></i>
+                        </button>
+                        <p style="text-align: center; margin-top: 16px; font-size: 0.88rem; color: var(--text-muted);">
+                            Already have an account? <a href="#" id="show-login-btn" style="color: var(--color-secondary); text-decoration: none; font-weight: 600;">Log in here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. ONBOARDING SCREEN -->
+        <section id="onboarding-screen" class="screen">
+            <div class="glass-card onboarding-card">
+                <div class="brand-header">
+                    <div class="logo-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                    <h1 class="gradient-text">Bolo बोल</h1>
+                    <p class="brand-tagline">AI Multi-Agent Regional Language Tutor</p>
+                </div>
+                
+                <form id="onboarding-form">
+                    <div class="form-group">
+                        <label for="user-name-input"><i class="fa-regular fa-user"></i> Your Name</label>
+                        <input type="text" id="user-name-input" placeholder="Enter your name" required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-language"></i> Language to Learn</label>
+                        <div class="language-grid">
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="Bengali" checked>
+                                <div class="lang-card">
+                                    <span class="lang-symbol">অ</span>
+                                    <span class="lang-name">Bengali / বাংলা</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="Tamil">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">அ</span>
+                                    <span class="lang-name">Tamil / தமிழ்</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="Hindi">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">अ</span>
+                                    <span class="lang-name">Hindi / हिंदी</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="Telugu">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">తె</span>
+                                    <span class="lang-name">Telugu / తెలుగు</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="Marathi">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">म</span>
+                                    <span class="lang-name">Marathi / मराठी</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="Kannada">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">ಕ</span>
+                                    <span class="lang-name">Kannada / ಕನ್ನಡ</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="Spanish">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">ñ</span>
+                                    <span class="lang-name">Spanish / Español</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="French">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">ç</span>
+                                    <span class="lang-name">French / Français</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="German">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">ß</span>
+                                    <span class="lang-name">German / Deutsch</span>
+                                </div>
+                            </label>
+                            <label class="lang-option">
+                                <input type="radio" name="language" value="English">
+                                <div class="lang-card">
+                                    <span class="lang-symbol">A</span>
+                                    <span class="lang-name">English / English</span>
+                                </div>
+                            </label>
+                            
+                            <label class="lang-option" id="lang-option-custom">
+                                <input type="radio" name="language" value="custom">
+                                <div class="lang-card">
+                                    <span class="lang-symbol"><i class="fa-solid fa-circle-plus"></i></span>
+                                    <span class="lang-name">Other / Custom...</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="custom-language-container" style="display: none; margin-top: 12px; animation: fade-in 0.3s;">
+                        <label for="custom-language-input"><i class="fa-solid fa-pen-clip"></i> Enter Target Language Name</label>
+                        <input type="text" id="custom-language-input" placeholder="e.g. Sanskrit, Russian, Japanese, etc." autocomplete="off" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.2); color: white; outline: none; font-size: 0.95rem;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="level-select"><i class="fa-solid fa-chart-line"></i> Proficiency Level</label>
+                        <select id="level-select">
+                            <option value="Beginner">Beginner (Greetings, basic vocab, translation helper)</option>
+                            <option value="Intermediate">Intermediate (Everyday topics, idioms, small texts)</option>
+                            <option value="Advanced">Advanced (Fluent dialogue, complex grammar, literature)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-key-input"><i class="fa-solid fa-key"></i> Gemini API Key</label>
+                        <input type="password" id="api-key-input" placeholder="AIZAsy..." autocomplete="off">
+                        <small class="help-text">Leave blank to use the server's GEMINI_API_KEY environment variable.</small>
+                    </div>
+
+                    <button type="submit" id="onboard-submit-btn" class="btn btn-primary btn-block">
+                        Start Learning <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button type="button" id="open-demo-onboarding-btn" class="btn btn-secondary btn-block" style="margin-top: 12px; background: rgba(0, 242, 254, 0.08); border-color: rgba(0, 242, 254, 0.2); color: var(--color-secondary);">
+                        <i class="fa-solid fa-circle-play"></i> Watch Bolo in Action 🎬
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. DASHBOARD SCREEN -->
+        <section id="dashboard-screen" class="screen">
+            <header class="dashboard-header glass-card">
+                <div class="header-user">
+                    <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                    <div>
+                        <h2 id="dashboard-welcome">Hello, Learner!</h2>
+                        <p class="subtext">Target Language: <span id="active-lang-badge" class="badge">Bengali</span> &bull; Level: <span id="active-level-badge" class="badge">Beginner</span></p>
+                    </div>
+                </div>
+                <!-- Gamification Streak & XP Tracker -->
+                <div class="gamification-bar-header" style="display: flex; align-items: center; gap: 16px; margin-left: auto; margin-right: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 6px 14px; border-radius: 12px;">
+                    <div class="streak-tracker" title="Daily Streak" style="display: flex; align-items: center; gap: 6px; font-weight: 700; color: #ff4757; font-size: 0.9rem;">
+                        <i class="fa-solid fa-fire animate-fire"></i>
+                        <span id="streak-count">1</span> Days
+                    </div>
+                    <div class="xp-progress-container" style="display: flex; flex-direction: column; gap: 4px; width: 120px;">
+                        <div class="xp-text" style="display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: var(--text-muted);">
+                            <span>Daily XP</span>
+                            <span id="xp-ratio">0 / 50</span>
+                        </div>
+                        <div class="xp-bar-bg" style="width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;">
+                            <div id="xp-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #ff4757, #ff6b81); border-radius: 3px; transition: width 0.4s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Quick Language Selector Dropdown -->
+                    <div class="quick-lang-selector-container" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 4px 12px; border-radius: 10px; margin-right: 6px;">
+                        <label for="quick-lang-select" style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 4px; margin-bottom: 0;"><i class="fa-solid fa-earth-americas" style="color: var(--color-secondary);"></i> Target:</label>
+                        <select id="quick-lang-select" style="font-size: 0.78rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; border: none; background: rgba(255,255,255,0.06); color: white; cursor: pointer; outline: none; transition: var(--transition);">
+                            <option value="Bengali">Bengali</option>
+                            <option value="Tamil">Tamil</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Telugu">Telugu</option>
+                            <option value="Marathi">Marathi</option>
+                            <option value="Kannada">Kannada</option>
+                            <option value="Spanish">Spanish</option>
+                            <option value="French">French</option>
+                            <option value="German">German</option>
+                            <option value="English">English</option>
+                            <option value="custom_lang">Other / Custom...</option>
+                        </select>
+                    </div>
+                    <button id="nav-demo-btn" class="btn btn-secondary" title="Watch Demo Videos" style="background: rgba(0, 242, 254, 0.08); border-color: rgba(0, 242, 254, 0.2); color: var(--color-secondary);"><i class="fa-solid fa-circle-play"></i> Watch Demos</button>
+                    <button id="nav-settings-btn" class="btn btn-icon" title="Settings"><i class="fa-solid fa-gear"></i></button>
+                    <button id="reset-profile-btn" class="btn btn-danger-outline" title="Reset Data"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                    <button id="nav-signout-btn" class="btn btn-danger-outline" title="Sign Out"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Left: Analytics & Weak Spots -->
+                <div class="dashboard-sidebar">
+                    <!-- Stats Card -->
+                    <div class="glass-card stat-card">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Activity & Progress</h3>
+                        <div class="stats-container">
+                            <div class="stat-box">
+                                <span class="stat-val" id="stat-sessions">0</span>
+                                <span class="stat-lbl">Total Turns</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-val" id="stat-weak-spots">0</span>
+                                <span class="stat-lbl">Active Weak Spots</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-val" id="stat-accuracy">0%</span>
+                                <span class="stat-lbl">Grammar Accuracy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weak Spots Card -->
+                    <div class="glass-card weak-spots-card">
+                        <div class="card-header-flex">
+                            <h3><i class="fa-solid fa-brain"></i> Memory & Weak Spots</h3>
+                            <span class="info-tag">Auto-Saved</span>
+                        </div>
+                        <p class="card-description">The Memory Agent tracks rules and vocabulary you struggle with to prioritize review in lessons.</p>
+                        
+                        <div class="weak-spot-tabs">
+                            <button class="ws-tab active" data-cat="all">All</button>
+                            <button class="ws-tab" data-cat="grammar">Grammar</button>
+                            <button class="ws-tab" data-cat="vocabulary">Vocabulary</button>
+                            <button class="ws-tab" data-cat="pronunciation">Pronunciation</button>
+                        </div>
+                        
+                        <div id="weak-spots-list" class="weak-spots-list">
+                            <!-- Populated dynamically -->
+                            <div class="empty-state">No weak spots identified yet. Speak or type in lessons to test your skills!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Call to Action & Recents -->
+                <div class="dashboard-main">
+                    <!-- Dashboard Tabs Navigation -->
+                    <div class="dashboard-tabs">
+                        <button class="dash-tab active" data-tab="home"><i class="fa-solid fa-house"></i> Home</button>
+                        <button class="dash-tab" data-tab="grammar"><i class="fa-solid fa-book-open"></i> Grammar Library</button>
+                        <button class="dash-tab" data-tab="vocabulary"><i class="fa-solid fa-language"></i> Vocabulary Hub</button>
+                        <button class="dash-tab" data-tab="peer-chat"><i class="fa-solid fa-users"></i> Live Peer Chat</button>
+                    </div>
+
+                    <!-- Dashboard Tab Content: Home -->
+                    <div id="dash-home-tab-content" class="dash-tab-content active">
+                        <div class="glass-card tutor-cta-card">
+                            <div class="cta-glow"></div>
+                            <div class="cta-content">
+                                <h2 class="gradient-text">Ready for your spoken practice?</h2>
+                                <p>Bolo is waiting to hold an adaptive conversation lesson. We will focus on reinforcing your weak spots while having a natural chat.</p>
+                                
+                                <!-- Conversation Scenario Selector -->
+                                <div class="scenario-select-container" style="margin-top: 14px; margin-bottom: 6px;">
+                                    <label for="scenario-select" style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;"><i class="fa-solid fa-comments" style="color: var(--color-secondary);"></i> Choose Roleplay Scenario:</label>
+                                    <select id="scenario-select" style="width: 100%; max-width: 320px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(0, 0, 0, 0.25); color: white; outline: none; font-size: 0.88rem; cursor: pointer; transition: var(--transition);">
+                                        <option value="Casual Chat">Casual Chat (Natural Conversation)</option>
+                                        <option value="Ordering Food at a Restaurant">Ordering Food at a Restaurant 🍛</option>
+                                        <option value="Shopping at a Local Bazaar">Shopping at a Local Bazaar 🛍️</option>
+                                        <option value="Asking for Directions">Asking for Directions 🗺️</option>
+                                        <option value="Check-in at a Hotel Reception">Check-in at a Hotel Reception 🏨</option>
+                                    </select>
+                                </div>
+
+                                <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
+                                    <button id="start-lesson-btn" class="btn btn-primary btn-large">
+                                        <i class="fa-solid fa-comments"></i> Enter Lesson Space
+                                    </button>
+                                    <button id="start-quiz-btn" class="btn btn-secondary-outline btn-large" style="border: 1px solid var(--color-secondary); color: var(--color-secondary); box-shadow: 0 4px 14px var(--color-secondary-glow);">
+                                        <i class="fa-solid fa-graduation-cap"></i> Take a Quiz
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Language Guide & Examples Card -->
+                        <div class="glass-card guide-examples-card" style="margin-bottom: 24px;">
+                            <div class="card-header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <h3 style="margin-bottom: 0;"><i class="fa-solid fa-lightbulb" style="color: var(--color-warning);"></i> Learning Guide & Examples</h3>
+                                <span class="info-tag" style="background: rgba(138, 92, 245, 0.15); color: var(--color-primary); border: 1px solid rgba(138, 92, 245, 0.3); font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Reference</span>
+                            </div>
+                            <p class="card-description" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 16px; line-height: 1.4;">Practice speaking or listen to these common target language phrases matching your level to build confidence.</p>
+                            
+                            <div id="guide-phrases-container" style="display: flex; flex-direction: column; gap: 14px;">
+                                <!-- Populated dynamically based on language -->
+                            </div>
+                        </div>
+
+                        <!-- Recent Conversations Logs -->
+                        <div class="glass-card recent-conversations-card">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Chat Snippets</h3>
+                            <div id="conversations-history" class="history-timeline">
+                                <!-- Populated dynamically -->
+                                <div class="empty-state">No conversation history yet. Start a lesson to begin.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Tab Content: Grammar Library -->
+                    <div id="dash-grammar-tab-content" class="dash-tab-content" style="display: none;">
+                        <div class="glass-card grammar-library-card">
+                            <div class="card-header-flex">
+                                <h3><i class="fa-solid fa-book-bookmark" style="color: var(--color-secondary);"></i> Grammar Library</h3>
+                                <span class="info-tag">Core Concepts</span>
+                            </div>
+                            <p class="card-description">Master the rules of the language with structural conjugation tables, sentence structures, and interactive practice examples.</p>
+                            
+                            <!-- Grammar sub-sections -->
+                            <div class="grammar-tabs-container">
+                                <button class="grammar-subtab active" data-subtab="conjugation">Subject-Verb Agreement</button>
+                                <button class="grammar-subtab" data-subtab="syntax">Word Order & Syntax</button>
+                                <button class="grammar-subtab" data-subtab="rules">Noun Rules & Cases</button>
+                            </div>
+                            
+                            <!-- Subtab contents populated dynamically -->
+                            <div id="grammar-rules-display" class="grammar-rules-display-panel" style="margin-top: 18px;">
+                                <!-- Dynamic grammar content -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Tab Content: Vocabulary Hub -->
+                    <div id="dash-vocabulary-tab-content" class="dash-tab-content" style="display: none;">
+                        <div class="vocab-hub-layout">
+                            <!-- Left: Video Guide Player -->
+                            <div class="glass-card vocab-video-card">
+                                <h3><i class="fa-solid fa-circle-play" style="color: var(--color-primary);"></i> Video Pronunciation Guide</h3>
+                                <p class="card-description">Watch the recorded speaker guide to hear proper accents, mouth shapes, and cadence for this language.</p>
+                                
+                                <div class="vocab-video-container">
+                                    <img id="vocab-video-player" src="assets/hindi_demo.webp" alt="Language Video Guide">
+                                    <div class="video-overlay-badge"><i class="fa-solid fa-video"></i> VIDEO LOOP</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Categorized Vocabulary -->
+                            <div class="glass-card vocab-words-card">
+                                <div class="card-header-flex">
+                                    <h3><i class="fa-solid fa-list-check" style="color: var(--color-primary);"></i> Key Vocabulary Hub</h3>
+                                    <span class="info-tag">Bilingual</span>
+                                </div>
+                                <p class="card-description">Click a word pill to play text-to-speech pronunciation or practice it with evaluation feedback.</p>
+                                
+                                <div class="vocab-cats-container">
+                                    <button class="vocab-cat-btn active" data-cat="greetings">Greetings</button>
+                                    <button class="vocab-cat-btn" data-cat="numbers">Numbers & Time</button>
+                                    <button class="vocab-cat-btn" data-cat="food">Food & Dining</button>
+                                    <button class="vocab-cat-btn" data-cat="travel">Travel & Places</button>
+                                </div>
+                                
+                                <div id="vocab-pills-list" class="vocab-pills-grid" style="margin-top: 18px;">
+                                    <!-- Dynamic word cards -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive 3D Flashcards Deck -->
+                        <div class="glass-card vocab-flashcards-card" style="margin-top: 24px; padding: 24px; text-align: center;">
+                            <div class="card-header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                                <h3 style="margin-bottom: 0;"><i class="fa-solid fa-clone" style="color: var(--color-secondary);"></i> Interactive Flashcards Deck</h3>
+                                <span class="info-tag" style="background: rgba(0, 242, 254, 0.12); color: var(--color-secondary); border: 1px solid rgba(0, 242, 254, 0.25);">3D Transforms</span>
+                            </div>
+                            <p class="card-description" style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px;">Click the card to flip between the target language word and its English translation. Use the buttons below to navigate and test your memory.</p>
+                            
+                            <div class="flashcards-game-container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;">
+                                <!-- The Flipping Card -->
+                                <div class="flashcard" id="flashcard-element" style="width: 340px; height: 190px; perspective: 1000px; cursor: pointer;">
+                                    <div class="flashcard-inner" id="flashcard-inner-element" style="position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3); backdrop-filter: blur(8px);">
+                                        <!-- Front Side -->
+                                        <div class="flashcard-front" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;">
+                                            <span style="font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 8px;">Target Word</span>
+                                            <h2 id="flashcard-front-word" style="font-size: 2.2rem; margin: 0; color: white; font-family: 'Space Grotesk', sans-serif;">নমস্কার</h2>
+                                            <span style="font-size: 0.8rem; color: var(--color-secondary); margin-top: 10px; font-weight: 500;" id="flashcard-front-pronunc">Nomoskar</span>
+                                            <small style="font-size: 0.62rem; color: var(--text-muted); margin-top: 14px; display: block;"><i class="fa-solid fa-rotate"></i> Click card to flip</small>
+                                        </div>
+                                        <!-- Back Side -->
+                                        <div class="flashcard-back" style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;">
+                                            <span style="font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 8px;">English Translation</span>
+                                            <h2 id="flashcard-back-trans" style="font-size: 1.6rem; margin: 0; color: var(--color-secondary); font-family: 'Space Grotesk', sans-serif;">Hello / Greetings</h2>
+                                            <p id="flashcard-back-example" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px; font-style: italic; max-width: 90%;">Click card to flip back</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Controls -->
+                                <div class="flashcard-controls" style="display: flex; gap: 14px; align-items: center; margin-top: 10px;">
+                                    <button id="flashcard-prev-btn" class="btn btn-secondary-outline" style="border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px;"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                                    <span id="flashcard-progress" style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">1 / 5</span>
+                                    <button id="flashcard-next-btn" class="btn btn-secondary-outline" style="border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px;">Next <i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                                <div class="flashcard-mastery-actions" style="display: flex; gap: 12px; margin-top: 4px;">
+                                    <button id="flashcard-tts-btn" class="btn btn-secondary" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);"><i class="fa-solid fa-volume-high"></i> Pronounce</button>
+                                    <button id="flashcard-master-btn" class="btn btn-primary" style="background: linear-gradient(135deg, var(--color-success) 0%, #2ed573 100%); border: none; box-shadow: 0 4px 14px rgba(46, 213, 115, 0.3);"><i class="fa-solid fa-circle-check"></i> Mark Mastered (+15 XP)</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pronunciation Demos and Recorded Interaction Guides -->
+                        <div class="glass-card pronunciation-guides-card" style="margin-top: 24px; padding: 24px;">
+                            <div class="card-header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                                <h3 style="margin-bottom: 0;"><i class="fa-solid fa-video" style="color: var(--color-primary);"></i> Pronunciation Masterclass & Demos</h3>
+                                <span class="info-tag" style="background: rgba(46, 213, 115, 0.12); color: var(--color-success); border: 1px solid rgba(46, 213, 115, 0.25);">Recorded Sessions</span>
+                            </div>
+                            <p class="card-description" style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Watch real-time recorded study sessions demonstrating how the multi-agent system evaluates pronunciation accuracy and highlights word alignment.</p>
+                            
+                            <div class="guides-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <!-- Demo Card 1: Interactive Flow -->
+                                <div class="guide-item glass-card" style="padding: 16px; background: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.05); text-align: left;">
+                                    <h4 style="margin-bottom: 8px; font-size: 0.95rem; color: white;"><i class="fa-solid fa-play" style="color: var(--color-secondary);"></i> Interactive Pronunciation Evaluation Demo</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">This recording shows a user speaking Spanish greetings. Notice how the Evaluation Agent aligns text, marks correct words in green, flags pronunciation errors in red, and rewards XP.</p>
+                                    <div style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: #000;">
+                                        <img src="assets/spanish_demo.webp" alt="Pronunciation Practice Session" style="width: 100%; display: block; filter: brightness(0.95);">
+                                    </div>
+                                </div>
+                                
+                                <!-- Demo Card 2: Live Browser Walkthrough -->
+                                <div class="guide-item glass-card" style="padding: 16px; background: rgba(255,255,255,0.01); border-color: rgba(255,255,255,0.05); text-align: left;">
+                                    <h4 style="margin-bottom: 8px; font-size: 0.95rem; color: white;"><i class="fa-solid fa-laptop-code" style="color: var(--color-primary);"></i> End-to-End System Walkthrough</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">Watch the complete walkthrough session of the gamified vocabulary deck, showing flashcard flipping, text-to-speech pronunciation, and roleplay scenarios.</p>
+                                    <div style="width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: #000;">
+                                        <img src="assets/hindi_demo.webp" alt="System Walkthrough Demo" style="width: 100%; display: block; filter: brightness(0.95);">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Tab Content: Live Peer Chat Room -->
+                    <div id="dash-peer-chat-tab-content" class="dash-tab-content" style="display: none;">
+                        <div class="peer-chat-layout" style="display: grid; grid-template-columns: 240px 1fr; gap: 20px; min-height: 520px;">
+                            <!-- Left: Online Peer List -->
+                            <div class="glass-card peer-list-sidebar" style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+                                <h4 style="margin-bottom: 6px; font-size: 0.95rem; font-weight: 800; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;"><i class="fa-solid fa-signal" style="color: var(--color-success)"></i> Online Learners</h4>
+                                <div id="peer-list-container" style="display: flex; flex-direction: column; gap: 10px;">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Live Group Chat Window -->
+                            <div class="glass-card peer-chat-main" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+                                <div class="peer-chat-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px; margin-bottom: 14px;">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span class="live-indicator"><span class="dot"></span> Active Session</span>
+                                        <h3 style="margin-bottom: 0; font-size: 1.05rem;" id="peer-chat-title-text">Language Study Lounge</h3>
+                                    </div>
+                                    <span class="info-tag" style="background: rgba(46, 213, 115, 0.15); color: var(--color-success); border-color: rgba(46, 213, 115, 0.3); font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Practice Area</span>
+                                </div>
+                                
+                                <div id="peer-chat-messages" style="flex: 1; min-height: 320px; max-height: 380px; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+                                    <!-- Dynamic chat messages -->
+                                </div>
+                                
+                                <div class="chat-input-bar">
+                                    <input type="text" id="peer-chat-input" placeholder="Say hello to the study group in the target language..." autocomplete="off" style="flex: 1;">
+                                    <button id="peer-chat-send-btn" class="btn btn-send" title="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LESSON SPACE SCREEN (Chat & Multi-Agent Workspace) -->
+        <section id="lesson-screen" class="screen">
+            <div class="lesson-layout">
+                <!-- Left: Chat Panel -->
+                <div class="chat-container glass-card">
+                    <div class="chat-header">
+                        <button id="back-to-dashboard-btn" class="btn btn-icon-text"><i class="fa-solid fa-chevron-left"></i> Dashboard</button>
+                        <div class="chat-title">
+                            <h3 id="chat-title-text">Conversing in Bengali</h3>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span class="live-indicator"><span class="dot"></span> Online</span>
+                                <span id="chat-scenario-badge" class="badge" style="background: rgba(0, 242, 254, 0.12); color: var(--color-secondary); border: 1px solid rgba(0, 242, 254, 0.25); font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Scenario: Casual Chat</span>
+                            </div>
+                        </div>
+                        <div class="chat-controls" style="display: flex; align-items: center; gap: 12px;">
+                            <!-- Speech Speed slider -->
+                            <div class="speed-control" style="display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); padding: 4px 10px; border-radius: 8px;">
+                                <label for="speech-rate-slider" style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 4px; margin-bottom: 0; cursor: pointer;"><i class="fa-solid fa-gauge-high" style="color: var(--color-primary);"></i> Rate:</label>
+                                <input type="range" id="speech-rate-slider" min="0.5" max="1.5" step="0.1" value="1.0" style="width: 60px; height: 4px; accent-color: var(--color-primary); cursor: pointer; background: rgba(255,255,255,0.1); border-radius: 2px; outline: none;">
+                                <span id="speech-rate-value" style="font-size: 0.72rem; font-weight: 700; color: white;">1.0x</span>
+                            </div>
+                            <label class="toggle-control" title="Speak tutor's responses aloud">
+                                <input type="checkbox" id="voice-synthesis-toggle" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label"><i class="fa-solid fa-volume-high"></i> TTS</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages-area">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- Audio Wave Indicator -->
+                    <div id="speech-wave-indicator" class="speech-wave-indicator">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <span class="wave-text">Listening... Speak now</span>
+                    </div>
+
+                    <!-- Input Bar -->
+                    <div class="chat-input-bar">
+                        <button id="chat-mic-btn" class="btn btn-mic" title="Speak message"><i class="fa-solid fa-microphone"></i></button>
+                        <label class="toggle-control" title="Hands-free auto-submit spoken messages" style="margin-right: 6px; scale: 0.85;">
+                            <input type="checkbox" id="hands-free-toggle">
+                            <span class="toggle-slider" style="background-color: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);"></span>
+                            <span class="toggle-label" style="font-size: 0.68rem; font-weight: 700; color: var(--text-muted);"><i class="fa-solid fa-bolt"></i> Auto-Send</span>
+                        </label>
+                        <input type="text" id="chat-text-input" placeholder="Type your response here..." autocomplete="off">
+                        <button id="chat-send-btn" class="btn btn-send" title="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+
+                <!-- Right: Inspectable Agent Workspace -->
+                <div class="agent-workspace glass-card" id="agent-inspector-panel">
+                    <div class="workspace-header">
+                        <h3><i class="fa-solid fa-network-wired"></i> Agent Orchestrator Workspace</h3>
+                        <span class="capstone-badge">Multi-Agent inspectability</span>
+                    </div>
+                    
+                    <div class="workspace-description">
+                        Trace the active execution logs, thinking processes, and handoffs between Bolo's micro-agents during each turn.
+                    </div>
+
+                    <!-- Agent Waterfall Logs -->
+                    <div id="agent-waterfall-logs" class="waterfall-container">
+                        <!-- Populated dynamically -->
+                        <div class="empty-state">Waiting for message input to initiate agent cascade...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. QUIZ SCREEN -->
+        <section id="quiz-screen" class="screen">
+            <header class="dashboard-header glass-card" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; margin-bottom: 24px;">
+                <div class="header-user" style="display: flex; align-items: center; gap: 14px;">
+                    <div class="avatar" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(0, 242, 254, 0.1); border: 1px solid var(--color-secondary); color: var(--color-secondary); display: flex; align-items: center; justify-content: center; font-size: 1.4rem;"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div>
+                        <h2 style="font-size: 1.2rem; margin-bottom: 2px;">Bolo Proficiency Quiz</h2>
+                        <p class="subtext">Active Language: <span id="quiz-lang-badge" class="badge">Spanish</span> &bull; Focus: <span id="quiz-focus-badge" class="badge">Adaptive Review</span></p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="quiz-exit-btn" class="btn btn-secondary-outline" style="border: 1px solid rgba(255, 255, 255, 0.15); color: var(--text-primary);"><i class="fa-solid fa-chevron-left"></i> Exit to Dashboard</button>
+                </div>
+            </header>
+
+            <div class="quiz-container-box glass-card" style="max-width: 800px; margin: 30px auto; padding: 30px;">
+                <!-- Quiz Active State -->
+                <div id="quiz-active-state">
+                    <div class="quiz-progress-wrapper" style="margin-bottom: 24px;">
+                        <div class="quiz-progress-text" style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px;">
+                            <span>Question <span id="quiz-current-idx">1</span> of <span id="quiz-total-count">5</span></span>
+                            <span>Progress: <span id="quiz-progress-percent">20%</span></span>
+                        </div>
+                        <div class="quiz-progress-bar-bg" style="width: 100%; height: 8px; background: rgba(255, 255, 255, 0.05); border-radius: 4px; overflow: hidden;">
+                            <div id="quiz-progress-bar-fill" style="width: 20%; height: 100%; background: linear-gradient(90deg, var(--color-secondary), var(--color-primary)); border-radius: 4px; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question-box" style="margin-bottom: 24px;">
+                        <h3 id="quiz-question-text" style="font-size: 1.3rem; margin-bottom: 12px; line-height: 1.4;">Identify the correct conjugation:</h3>
+                        <p id="quiz-question-subtext" class="subtext" style="font-size: 0.95rem; margin-bottom: 20px; font-style: italic;">Choose the correct sentence to complete the translation.</p>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div id="quiz-options-container" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <!-- Explanation Card -->
+                    <div id="quiz-explanation-box" class="glass-card" style="display: none; background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.05); margin-bottom: 24px; padding: 16px; border-radius: 12px;">
+                        <h4 id="quiz-explanation-title" style="margin-bottom: 6px; font-size: 0.95rem; font-family: 'Space Grotesk', sans-serif;">💡 Explanation:</h4>
+                        <p id="quiz-explanation-text" style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); margin: 0;"></p>
+                    </div>
+
+                    <button id="quiz-next-btn" class="btn btn-primary" style="display: none; float: right;">
+                        Next Question <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div style="clear: both;"></div>
+                </div>
+
+                <!-- Quiz Complete State -->
+                <div id="quiz-complete-state" style="display: none; text-align: center; padding: 20px 0;">
+                    <div class="quiz-score-circle" id="quiz-score-circle-element" style="width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(closest-side, var(--bg-dark) 79%, transparent 80% 100%), conic-gradient(var(--color-secondary) 80%, rgba(255, 255, 255, 0.08) 0); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: background 0.4s ease;">
+                        <span id="quiz-score-percent" style="font-size: 2.2rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: white;">80%</span>
+                        <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em; font-weight: 600;">Score</span>
+                    </div>
+
+                    <h2 class="gradient-text" style="font-size: 1.8rem; margin-bottom: 12px;">Quiz Completed!</h2>
+                    <p id="quiz-score-summary" style="font-size: 1.05rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 24px; line-height: 1.6;">You got 4 out of 5 questions correct. Great job!</p>
+                    
+                    <div id="quiz-recommendations-box" class="glass-card" style="max-width: 550px; margin: 0 auto 30px; text-align: left; padding: 18px; border-color: rgba(255, 255, 255, 0.08);">
+                        <h4 style="margin-bottom: 8px; font-size: 0.95rem; font-family: 'Space Grotesk', sans-serif;"><i class="fa-solid fa-graduation-cap" style="color: var(--color-secondary);"></i> Recommendations:</h4>
+                        <p id="quiz-recommendations-text" style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); margin: 0;"></p>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                        <button id="quiz-restart-btn" class="btn btn-secondary"><i class="fa-solid fa-rotate-left"></i> Retake Quiz</button>
+                        <button id="quiz-finish-return-btn" class="btn btn-primary">Return to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRONUNCIATION PRACTICE OVERLAY (MODAL) -->
+    <div id="pronunciation-modal" class="modal-overlay">
+        <div class="glass-card modal-card">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-circle-play"></i> Pronunciation Practice</h2>
+                <button id="close-pronunciation-modal" class="btn btn-icon"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="practice-instruction">Listen to the phrase and repeat it aloud using your microphone.</p>
+                
+                <!-- Target phrase block -->
+                <div class="practice-phrase-box">
+                    <p id="practice-target-phrase" class="target-phrase">Bengali Phrase Here</p>
+                    <p id="practice-phrase-translation" class="phrase-translation">English Translation Here</p>
+                    <button id="practice-listen-btn" class="btn btn-secondary"><i class="fa-solid fa-volume-high"></i> Listen to Tutor</button>
+                </div>
+
+                <!-- Speak trigger -->
+                <div class="speech-recording-area">
+                    <button id="practice-mic-btn" class="btn btn-mic btn-large"><i class="fa-solid fa-microphone"></i></button>
+                    <p id="practice-status-text">Click the microphone to start speaking.</p>
+                    <div id="practice-wave-indicator" class="speech-wave-indicator inner-modal">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <span class="wave-text">Recording...</span>
+                    </div>
+                </div>
+
+                <!-- Alignment Results -->
+                <div id="practice-result-box" class="practice-result-box">
+                    <div class="result-score-container">
+                        <div class="circular-progress">
+                            <span id="result-score-value" class="score-value">0%</span>
+                        </div>
+                        <div class="score-label">Pronunciation Score</div>
+                    </div>
+                    
+                    <div class="result-details">
+                        <h4>Phonetic Evaluation:</h4>
+                        <div id="result-word-alignment" class="word-alignment-container">
+                            <!-- Highlighted words go here -->
+                        </div>
+                        <p id="result-feedback-text" class="result-feedback-text">Excellent job! Keep practicing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="glass-card modal-card">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-sliders"></i> Learning Settings</h2>
+                <button id="close-settings-modal" class="btn btn-icon"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label for="settings-name-input">Your Name</label>
+                        <input type="text" id="settings-name-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-level-select">Proficiency Level</label>
+                        <select id="settings-level-select">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-api-key-input">Gemini API Key</label>
+                        <input type="password" id="settings-api-key-input" placeholder="Update API key (leave blank to keep current)">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM RESET MODAL -->
+    <div id="confirm-reset-modal" class="modal-overlay">
+        <div class="glass-card modal-card confirmation-card" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-triangle-exclamation" style="color:var(--color-danger)"></i> Reset Profile?</h2>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 20px; line-height: 1.5; color: var(--text-muted);">
+                    Are you sure you want to reset your learning profile? This will permanently delete your conversation logs, active weak spots, and agent traces.
+                </p>
+                <div class="modal-actions" style="display: flex; gap: 12px; justify-content: flex-end;">
+                    <button id="cancel-reset-btn" class="btn btn-secondary">Cancel</button>
+                    <button id="execute-reset-btn" class="btn btn-primary" style="background: var(--color-danger); box-shadow: 0 4px 14px var(--color-danger-glow);">Yes, Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEMO WALKTHROUGHS MODAL -->
+    <div id="demo-modal" class="modal-overlay">
+        <div class="glass-card modal-card demo-modal-card">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-circle-play" style="color: var(--color-secondary);"></i> Bolo in Action - Demo Walkthroughs</h2>
+                <button id="close-demo-modal" class="btn btn-icon"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="practice-instruction">Select a regional language below to watch a recorded video walkthrough and see the multi-agent orchestration process in action.</p>
+                
+                <!-- Demo Language Selector Buttons -->
+                <div class="demo-tabs-container">
+                    <button class="demo-tab-btn active" data-lang="Bengali">Bengali</button>
+                    <button class="demo-tab-btn" data-lang="Tamil">Tamil</button>
+                    <button class="demo-tab-btn" data-lang="Hindi">Hindi</button>
+                    <button class="demo-tab-btn" data-lang="Telugu">Telugu</button>
+                    <button class="demo-tab-btn" data-lang="Marathi">Marathi</button>
+                    <button class="demo-tab-btn" data-lang="Kannada">Kannada</button>
+                    <button class="demo-tab-btn" data-lang="Spanish">Spanish</button>
+                    <button class="demo-tab-btn" data-lang="French">French</button>
+                    <button class="demo-tab-btn" data-lang="German">German</button>
+                    <button class="demo-tab-btn" data-lang="English">English</button>
+                </div>
+
+                <!-- Main Grid: Video Left, Text Right -->
+                <div class="demo-content-grid">
+                    <div class="demo-media-wrapper">
+                        <div class="demo-video-frame">
+                            <img id="demo-video-element" src="assets/bengali_demo.webp" alt="Language Demo Walkthrough">
+                        </div>
+                        <div class="demo-video-controls">
+                            <div class="demo-control-left">
+                                <span class="demo-pulse-indicator"></span>
+                                <span>Demo Simulation Active</span>
+                            </div>
+                            <span class="subtext">Recorded Session Walkthrough</span>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-details-wrapper">
+                        <h3 id="demo-lang-title" class="gradient-text">Bengali (বাংলা) Demo Walkthrough</h3>
+                        <span id="demo-subtitle" class="demo-subtitle">Multi-Agent Adaptive Dialogue & Pronunciation Practice</span>
+                        <p id="demo-description" class="demo-description">Watch the Bengali tutoring session in action. The lesson adapts in real-time, matching the student's Beginner level. When the student makes a grammatical error in verb conjugation, the Evaluation Agent catches it immediately and updates their learning memory.</p>
+                        
+                        <div class="demo-agent-flow">
+                            <h4 style="font-size: 0.85rem; color: var(--text-primary); margin-bottom: 8px;"><i class="fa-solid fa-network-wired"></i> Step-by-Step Agentic Handoffs</h4>
+                            <div id="demo-steps-container">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="client_backend.js"></script>
+    <script src="app.js?v=3"></script>
+</body>
+</html>

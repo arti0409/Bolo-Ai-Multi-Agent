@@ -29,12 +29,12 @@ Bolo orchestrates three micro-agents to manage conversation turns:
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Learner as User / Browser
-    participant Orchestrator as Orchestrator Agent
-    participant Evaluator as Evaluation Agent
-    participant Memory as Memory Agent
-    participant Tutor as Tutor Agent
-    database DB as SQLite / LocalStorage
+    actor Learner as "Learner (Browser)"
+    participant Orchestrator as "Orchestrator Agent"
+    participant Evaluator as "Evaluation Agent"
+    participant Memory as "Memory Agent"
+    participant Tutor as "Tutor Agent"
+    participant DB as "Database (SQLite/LocalStorage)"
 
     Learner->>Orchestrator: Sends message & pronunciation audio context
     activate Orchestrator
